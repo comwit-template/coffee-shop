@@ -103,7 +103,8 @@ it("moves the whole sample shop so the live screens show the same content", asyn
   );
   // 정기배송 화면이 옮긴 상품을 찾을 수 있어야 한다.
   const { subscriptionId } = await find();
-  expect((await allProducts()).map(({ id }) => id)).toContain(subscriptionId);
+  if (home.subscriptionId)
+    expect((await allProducts()).map(({ id }) => id)).toContain(subscriptionId);
   // 옮긴 홈을 관리자에서 그대로 다시 저장할 수 있어야 한다.
   const saved = storefrontSchema.parse(
     JSON.parse((await storefrontRepository.find())!),

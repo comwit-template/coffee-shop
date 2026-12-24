@@ -33,7 +33,8 @@ export default function ProductDetail({
   const catalog = useCatalog((state) => ({
     // 뒤로 가는 동안 라우터에서 ID가 사라져도 이 화면의 마지막 조회를 유지한다.
     detail: state.detail.suspend(productId ?? keepPreviousKey),
-    roast: state.home.load().data?.roast,
+    // 서버와 브라우저가 같은 화면으로 시작하도록 홈 문서도 기다린다.
+    roast: state.home.suspend().data?.roast,
     actions: state.actions,
   }));
   const gallery = useRef<HTMLDivElement>(null);

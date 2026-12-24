@@ -481,8 +481,8 @@ export const roast: { days: number[]; closed: string[]; note: string } = {
   note: "볶은 다음 날 보내요",
 };
 
-/** 정기배송 화면에서 고르는 상품. */
-export const subscription = "subscription";
+/** 정기배송 화면에서 고르는 상품. 정기배송이 없으면 undefined 로 둔다. 메뉴도 함께 사라진다. */
+export const subscription: string | undefined = "subscription";
 
 export const detailNotice =
   "견본 상품이에요. 사진, 맛, 가격, 재고, 식품 표시를 실제 내용으로 바꿔 주세요.";

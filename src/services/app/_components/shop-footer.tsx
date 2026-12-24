@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { shopInfo } from "@/lib/shop-info";
 import { sampleShop } from "@/lib/shop-mode";
+import { SubscribeLink } from "./subscribe-link";
 
 /** 가게 정보. 내용은 `src/lib/shop-info.ts` 에서 고친다. */
 export function ShopFooter() {
@@ -12,7 +13,7 @@ export function ShopFooter() {
       <nav aria-label="하단 메뉴">
         <Link href="/products">원두</Link>
         <Link href="/map">맛 지도</Link>
-        <Link href="/subscribe">정기배송</Link>
+        <SubscribeLink />
         <Link href="/account/orders">주문 내역</Link>
       </nav>
       <p>

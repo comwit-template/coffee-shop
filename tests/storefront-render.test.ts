@@ -14,7 +14,12 @@ const state = vi.hoisted(() => ({
 }));
 vi.mock("@/services/app/state/catalog", () => ({
   useCatalog: (select: (state: unknown) => unknown) =>
-    select({ home: { suspend: () => ({ data: state.home }) } }),
+    select({
+      home: {
+        suspend: () => ({ data: state.home }),
+        load: () => ({ data: state.home }),
+      },
+    }),
 }));
 import { emptyStorefront } from "@/lib/storefront";
 import { HomeContent } from "@/services/app/page/home/content";

@@ -10,6 +10,7 @@ import { Input } from "@/lib/components/ui/input";
 import { shopInfo } from "@/lib/shop-info";
 import { storefrontText as text } from "@/lib/ui-text";
 import { useHydrated } from "@/lib/use-hydrated";
+import { SubscribeLink } from "@/services/app/_components/subscribe-link";
 import { useCart } from "@/services/app/state/cart";
 import { useUser } from "@/services/app/state/user";
 
@@ -51,7 +52,7 @@ function Menu() {
     <nav aria-label="쇼핑 메뉴">
       <Link href="/products">{text.allProducts}</Link>
       <Link href="/map">{text.pages.map}</Link>
-      <Link href="/subscribe">{text.pages.subscribe}</Link>
+      <SubscribeLink />
     </nav>
   );
 }

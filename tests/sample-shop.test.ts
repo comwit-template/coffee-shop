@@ -75,7 +75,8 @@ it("puts every coffee somewhere on the taste map and finds it from its own spot"
     expect(nearest(products, bean.detail.taste)[0].id).toBe(bean.id);
   const spots = beans.map(({ detail: { taste } }) => `${taste.x}-${taste.y}`);
   expect(new Set(spots).size).toBe(beans.length);
-  expect(products.map((p) => p.id)).toContain(home.subscriptionId);
+  if (home.subscriptionId)
+    expect(products.map((p) => p.id)).toContain(home.subscriptionId);
 });
 
 it("keeps small text readable on every origin color", () => {

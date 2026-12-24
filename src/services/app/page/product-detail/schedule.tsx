@@ -6,7 +6,7 @@ import { useCatalog } from "@/services/app/state/catalog";
 
 /** 정기배송을 언제 볶아서 보내는지 받을 횟수만큼 날짜를 늘어놓는다. 날짜는 보는 순간에 셈한다. */
 export function Schedule({ sku }: { sku: SkuView | undefined }) {
-  const roast = useCatalog((s) => s.home.load()).data?.roast;
+  const roast = useCatalog((s) => s.home.suspend()).data?.roast;
   const hydrated = useHydrated();
   const plan = sku && readPlan(sku.options);
   if (!roast?.days.length || !plan) return null;
