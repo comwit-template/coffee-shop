@@ -33,7 +33,7 @@ function Route({ productId }: { productId: string | undefined }) {
  * 목록 → 상세 소프트 내비를 실제 순서로 흉내 낸다. 목록 화면이 먼저 그려져 list 캐시를 채우고, 카드 클릭이 상세 라우트를
  * 마운트한다(라우터 이동만 막는다). store 에 직접 쓰는 것은 없다 — detail 의 `seed` 가 그 캐시에서 항목을 찾아 그려야 한다.
  */
-const emptySearch = Promise.resolve({});
+const emptySearch = new URLSearchParams();
 function FromList({ productId }: { productId: string }) {
   const [opened, setOpened] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -56,7 +56,7 @@ function FromList({ productId }: { productId: string }) {
         setOpened(true);
       }}
     >
-      <Products searchParams={emptySearch} />
+      <Products params={emptySearch} />
     </div>
   );
 }
@@ -147,7 +147,7 @@ export const NotFound: Story = {
   play: async ({ canvasElement }) => {
     await expect(
       await within(canvasElement).findByRole("heading", {
-        name: "상품을 찾을 수 없습니다",
+        name: "상품을 찾을 수 없어요",
       }),
     ).toBeVisible();
   },

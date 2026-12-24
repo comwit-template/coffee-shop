@@ -29,10 +29,10 @@ const data = {
   products: [{ ...product, categoryId: first.id }, pants],
 };
 
-// Feed the real list the next page's searchParams when its category link is clicked.
+// Feed the real list the next address when its category link is clicked.
 function FilterRoute() {
-  const [params, setParams] = useState(() =>
-    Promise.resolve({ category: first.id, search: "코튼" }),
+  const [params, setParams] = useState(
+    () => new URLSearchParams({ category: first.id, search: "코튼" }),
   );
   return (
     <TopLevelLayout>
@@ -43,20 +43,21 @@ function FilterRoute() {
           );
           if (!link) return;
           e.preventDefault();
-          const next = new URL(link.href).searchParams;
-          setParams(
-            Promise.resolve({
-              category: next.get("category") ?? "",
-              search: next.get("search") ?? "",
-            }),
-          );
+          setParams(new URL(link.href).searchParams);
         }}
       >
-        <Products searchParams={params} />
+        <Products params={params} />
       </div>
     </TopLevelLayout>
   );
 }
+/** 머리글에도 같은 카테고리가 있어 거르기 줄 안에서만 찾는다. */
+const steps = async (canvasElement: HTMLElement) =>
+  within(
+    await within(canvasElement).findByRole("navigation", {
+      name: "상품 카테고리",
+    }),
+  );
 const meta = {
   id: "shop-products",
   title: "쇼핑몰/상품 목록",
@@ -73,7 +74,9 @@ export const Categories: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await canvas.findByText(product.name);
-    const next = canvas.getByRole("link", { name: second.name });
+    const next = (await steps(canvasElement)).getByRole("link", {
+      name: second.name,
+    });
     await expect(next).toHaveAttribute(
       "href",
       "/products?category=" +
@@ -83,7 +86,7 @@ export const Categories: Story = {
     );
     await userEvent.click(next);
     await expect(await canvas.findByText(pants.name)).toBeVisible();
-    await expect(canvas.getByRole("textbox")).toHaveValue("코튼");
+    await expect(canvas.getByRole("heading", { name: /“코튼”/ })).toBeVisible();
     await expect(canvas.queryByText(product.name)).toBeNull();
   },
 };
@@ -93,11 +96,12 @@ export const PendingCategory: Story = {
     const canvas = within(canvasElement);
     await canvas.findByText(product.name);
     catalog.findAll.mockImplementationOnce(() => new Promise(() => {}));
-    await userEvent.click(canvas.getByRole("link", { name: second.name }));
+    const filter = await steps(canvasElement);
+    await userEvent.click(filter.getByRole("link", { name: second.name }));
     await waitFor(() =>
-      expect(canvas.getByRole("link", { name: second.name })).toHaveAttribute(
+      expect(filter.getByRole("link", { name: second.name })).toHaveAttribute(
         "aria-current",
-        "page",
+        "true",
       ),
     );
     await expect(canvas.queryByText(product.name)).toBeNull();

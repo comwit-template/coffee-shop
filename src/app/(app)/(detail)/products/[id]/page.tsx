@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { entityId } from "@/lib/commerce";
 import { sampleCatalog } from "@/lib/sample-shop";
+import { buildMetadata } from "@/lib/seo";
 import { sampleShop } from "@/lib/shop-mode";
 import { storefrontText } from "@/lib/ui-text";
 import { presentProduct } from "@/server/commerce";
@@ -31,7 +32,7 @@ async function findProduct(id: string) {
   }
 }
 
-// 공유 미리보기는 상품명·소개 첫 문단·첫 사진. 없는 상품은 noindex. seo-optimize 스킬이 buildMetadata·JSON-LD 로 확장한다.
+// 공유 미리보기는 상품명·소개 첫 문단·첫 사진. 없는 상품은 noindex.
 export async function generateMetadata({
   params,
 }: {
@@ -44,20 +45,19 @@ export async function generateMetadata({
       title: storefrontText.pages["product-detail"],
       robots: { index: false, follow: false },
     };
-  const description =
-    product.description.split(/\n{2,}/)[0]?.slice(0, 160) || undefined;
-  const image = product.images[0];
-  return {
+  // 첫 사진은 배경이 투명한 봉투라 공유 화면에서 비어 보인다.
+  const image = product.images[1] ?? product.images[0];
+  return buildMetadata({
     title: product.name,
-    description,
-    openGraph: {
-      title: product.name,
-      description,
-      images: image
-        ? [{ url: image.url, width: image.width, height: image.height }]
-        : undefined,
+    description:
+      product.description.split(/\n{2,}/)[0]?.slice(0, 160) || undefined,
+    path: "/products/" + product.id,
+    ogImage: image && {
+      url: image.url,
+      width: image.width,
+      height: image.height,
     },
-  };
+  });
 }
 
 export default function Page() {

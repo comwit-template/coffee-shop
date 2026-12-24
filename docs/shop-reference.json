@@ -2651,6 +2651,11 @@
       "intercepted": false
     },
     {
+      "file": "src/app/(app)/(top-level)/map/page.tsx",
+      "path": "/map",
+      "intercepted": false
+    },
+    {
       "file": "src/app/offline/page.tsx",
       "path": "/offline",
       "intercepted": false
@@ -2668,6 +2673,11 @@
     {
       "file": "src/app/(app)/(entry)/signup/page.tsx",
       "path": "/signup",
+      "intercepted": false
+    },
+    {
+      "file": "src/app/(app)/(detail)/subscribe/page.tsx",
+      "path": "/subscribe",
       "intercepted": false
     }
   ]

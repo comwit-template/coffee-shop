@@ -26,6 +26,7 @@ async function _find(): Promise<StorefrontView> {
       content.collections.map(async (section) => ({
         title: section.title,
         image: section.image,
+        mobileImage: section.mobileImage,
         products: (
           await Promise.all(
             [...new Set(section.productIds)].map(async (id) => {
@@ -53,6 +54,9 @@ async function _find(): Promise<StorefrontView> {
       categories: (await catalogRepository.findCategories()).map(
         presentCategory,
       ),
+      tasteMap: content.tasteMap,
+      roast: content.roast,
+      subscriptionId: content.subscriptionId,
     };
   });
 }

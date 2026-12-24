@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { Button } from "@/lib/components/ui/button";
 import { useCatalog } from "@/services/app/state/catalog";
 import { storefrontText } from "@/lib/ui-text";
 import { EmptyState } from "@/lib/components/ui/empty-state";
@@ -24,7 +26,17 @@ export function ProductList({ params }: { params: URLSearchParams }) {
   if (list.isError)
     return <p className="mt-8 text-body text-destructive">{list.error}</p>;
   if (list.data.items.length === 0)
-    return <EmptyState className="mt-8" title={storefrontText.empty} />;
+    return (
+      <EmptyState
+        className="mt-8"
+        title={storefrontText.empty}
+        action={
+          <Button asChild variant="outline">
+            <Link href="/products">전체 상품 보기</Link>
+          </Button>
+        }
+      />
+    );
 
   return (
     <>

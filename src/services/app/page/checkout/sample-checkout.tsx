@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useHydrated } from "@/lib/use-hydrated";
 import { useCart } from "@/services/app/state/cart";
 import { useCheckout } from "@/services/app/state/checkout";
 import { useUser } from "@/services/app/state/user";
@@ -19,26 +20,24 @@ export function SampleCheckout() {
     actions: s.actions,
     pending: s.isSaving,
   }));
-  if (!cart.data) return null;
+  const hydrated = useHydrated();
+  if (!cart.data || !hydrated) return null;
   if (!cart.data.items.length)
     return (
-      <div className="mx-auto max-w-xl space-y-5 px-5 py-12">
+      <div className="mx-auto max-w-xl space-y-5 px-5 py-12 break-keep">
         <Link href="/cart">장바구니로 돌아가기</Link>
       </div>
     );
   return (
-    <section className="mx-auto max-w-xl space-y-5 px-5 py-12">
-      <h1 className="text-display-sm">주문서</h1>
-      <OrderLines
-        items={cart.data.items}
-        shippingFee={cart.data.shippingFee}
-      />
+    <section className="mx-auto max-w-xl space-y-5 px-5 py-12 break-keep">
+      <h1 className="shop-page-title">주문서</h1>
+      <OrderLines items={cart.data.items} shippingFee={cart.data.shippingFee} />
       <p className="rounded-card bg-muted p-4 text-body-sm">
         견본 상점이라 실제로 결제되거나 배송되지 않아요. 주문은 이 브라우저에만
         남아요.
       </p>
       <Button
-        className="w-full"
+        className="h-[52px] w-full"
         size="lg"
         disabled={pending || cart.data.items.some((line) => !line.purchasable)}
         onClick={async () => {

@@ -11,7 +11,7 @@ export default function Orders() {
     actions: s.actions,
   }));
   return (
-    <main className="shop-section">
+    <main className="shop-section ff-narrow">
       <h1 className="shop-page-title">주문 내역</h1>
       {state.list.isError ? (
         <p role="alert">주문을 불러오지 못했습니다.</p>
@@ -31,7 +31,9 @@ export default function Orders() {
               </li>
             ))}
           </ul>
-          {state.list.data.items.length === 0 && <p>주문 내역이 없습니다.</p>}
+          {state.list.data.items.length === 0 && (
+            <p>아직 주문한 내역이 없어요.</p>
+          )}
           <Pager
             page={state.list.data.page}
             totalPages={state.list.data.totalPages}

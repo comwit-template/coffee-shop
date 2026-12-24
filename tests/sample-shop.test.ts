@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import sharp from "sharp";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { productDetailSchema } from "@/lib/commerce";
 import {
@@ -7,7 +8,9 @@ import {
   sampleData,
   sampleOrders,
 } from "@/lib/sample-shop";
+import { contrast, inkOn, PLAIN } from "@/lib/plane";
 import { SETUP_PROMPT } from "@/lib/setup-prompt";
+import { nearest, placed } from "@/lib/taste";
 import { samplePhotos } from "../scripts/seed/catalog";
 
 vi.mock("@/server/repository", () => ({}));
@@ -32,6 +35,8 @@ const { products, categories, home } = sampleData;
 it("links every banner, section, category and swatch to something that exists", async () => {
   const links = [
     "/products",
+    "/map",
+    "/subscribe",
     ...categories.map((category) => "/products?category=" + category.id),
     ...products.map((product) => "/products/" + product.id),
   ];
@@ -61,6 +66,50 @@ it("has every picture file and stays inside the limits of the admin form", () =>
   );
   for (const detail of JSON.parse(absolute))
     expect(productDetailSchema.parse(detail)).toEqual(detail);
+});
+
+it("puts every coffee somewhere on the taste map and finds it from its own spot", () => {
+  const beans = placed(products);
+  expect(beans.length).toBeGreaterThanOrEqual(3);
+  for (const bean of beans)
+    expect(nearest(products, bean.detail.taste)[0].id).toBe(bean.id);
+  const spots = beans.map(({ detail: { taste } }) => `${taste.x}-${taste.y}`);
+  expect(new Set(spots).size).toBe(beans.length);
+  expect(products.map((p) => p.id)).toContain(home.subscriptionId);
+});
+
+it("keeps small text readable on every origin color", () => {
+  const colors = [
+    PLAIN,
+    ...products.flatMap((product) => product.detail.color ?? []),
+    ...home.banners.flatMap((banner) => banner.color ?? []),
+  ];
+  for (const color of colors)
+    expect(contrast(color, inkOn(color)), color).toBeGreaterThanOrEqual(4.5);
+});
+
+it("uses each photo at the ratio of its place", async () => {
+  const views = [
+    ...products.flatMap(({ images, detail }) => [
+      ...images,
+      ...detail.scenes.map((scene) => scene.image),
+    ]),
+    ...home.banners.map((banner) => banner.image),
+  ];
+  for (const { url, width, height } of views) {
+    const real = await sharp("public" + url).metadata();
+    expect([real.width, real.height], url).toEqual([width, height]);
+  }
+  for (const { image, mobileImage } of [...home.banners, ...home.collections])
+    if (mobileImage) {
+      expect(image!.width).toBeGreaterThan(image!.height);
+      expect(mobileImage.width / mobileImage.height).toBeCloseTo(4 / 5, 2);
+    }
+  // 상품의 첫 사진은 산지의 색 위에 서므로 배경이 투명해야 한다.
+  for (const { images } of products)
+    expect((await sharp("public" + images[0].url).stats()).isOpaque).toBe(
+      false,
+    );
 });
 
 it("filters by category and searches names without spaces", async () => {

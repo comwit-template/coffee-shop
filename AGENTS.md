@@ -45,15 +45,16 @@ resource IDs or `DATABASE_URL`. Do not start the dev server during setup.
 
   > 이 사이트를 우리 가게에 맞게 바꿔 줘.
   >
-  > 상호:
-  > 하는 일:
-  > 전화번호와 이메일:
-  > 주소와 영업시간:
-  > 대표 상품과 가격:
-  > 배송비와 무료 배송 기준:
+  > 가게 이름:
+  > 파는 원두와 가격:
+  > 산지, 가공 방식, 맛:
+  > 볶는 요일과 출고일:
+  > 정기배송 여부:
+  > 배송비:
+  > 사업자 정보와 통신판매업 신고번호:
   > 원하는 색이나 분위기:
   >
-  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 상품을 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 주문을 받게 바꿔서 배포해 줘.
+  > 빈칸은 나한테 물어봐 줘. 견본으로 들어 있는 이름, 글, 사진, 원두를 이 정보에 맞게 전부 맞춰 줘. 다 되면 데이터베이스와 사진 저장소를 연결해 관리자에서 고칠 수 있게 하고, 실제로 주문을 받게 바꿔서 배포해 줘.
 
   Do not repeat it in the same conversation, and skip it once `NEXT_PUBLIC_SHOP_MODE=live`.
 - That message, filled in or not, means the whole `open-shop` skill: check what was given,
@@ -62,13 +63,6 @@ resource IDs or `DATABASE_URL`. Do not start the dev server during setup.
 - "DB 연동해줘", "스토리지 연동해줘", or a request to edit products in the admin, start
   selling or take orders mean the same skill from its connect step, with the sample as it is.
 - Never add a second sample path or connect sample orders to payment.
-
-## First shop request
-
-For the first storefront request in a generated project, use the `shop-setup` skill
-while it is installed. It selects a brand reference, preserves commerce/admin
-behavior, shapes the sample shop and removes only its own bootstrap files
-after successful checks. Do not run that one-time cleanup in this source repository.
 
 ## Development Flow
 
@@ -278,8 +272,17 @@ first-time app setup again. Preserve checkout's layout and payment widget lifecy
 when extending navigation. No migration in `migrations/` is applied by the template;
 `open-shop` applies them once the user has agreed.
 
-A detail page body is `products.detail` (`src/lib/commerce/product-detail.ts`): scenes,
-swatches, facts, table, notice. A home section with an `image` shows it large beside its
+The look is one idea: every origin is one flat color with one bag standing on it. A product's
+`detail.color` paints its card, its detail page and its place on the taste map, and `src/lib/plane.ts`
+picks dark or light text for it, so never hard-code a text color on a product surface. The first product
+photo is a cut-out bag (transparent background, 3:4). Cards touch each other without gaps.
+`src/lib/taste.ts` finds the nearest coffees for the map on the home, `/map` and the detail page;
+`src/lib/roast.ts` computes the next roast day and subscription dates in Korean time, rendered only after
+hydration. A subscription is an ordinary product paid once (`subscriptionId` in the home document), not recurring billing.
+Coffee copy never claims health or caffeine effects, and never invents farm names, scores or certifications.
+
+A detail page body is `products.detail` (`src/lib/commerce/product-detail.ts`): origin, notes, taste, howto,
+scenes, swatches, facts, table, notice. A home section with an `image` shows a wide landscape behind its
 products, so it also serves as a lookbook entry. Whatever a design adds to a screen must
 be editable in the admin and copied by `pnpm seed:catalog`.
 

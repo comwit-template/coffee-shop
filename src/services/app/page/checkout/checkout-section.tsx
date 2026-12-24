@@ -52,7 +52,7 @@ export function CheckoutSection() {
     );
   return (
     <section className="mx-auto max-w-xl space-y-5 px-5 py-12">
-      <h1 className="text-display-sm">주문서</h1>
+      <h1 className="shop-page-title">주문서</h1>
       <OrderLines items={items} shippingFee={shipping} />
       {widget.isLoading ? (
         <p>결제 설정을 확인하고 있습니다.</p>
@@ -163,7 +163,7 @@ export function CheckoutSection() {
             />
             {error && <p role="alert">{error}</p>}
             <Button
-              className="w-full"
+              className="h-[52px] w-full"
               size="lg"
               type="submit"
               disabled={

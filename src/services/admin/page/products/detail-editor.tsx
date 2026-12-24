@@ -6,7 +6,8 @@ import { Input } from "@/lib/components/ui/input";
 import { Textarea } from "@/lib/components/ui/textarea";
 import { TextField } from "@/lib/components/ui/text-field";
 import type { ProductDetail, ProductInput } from "@/lib/commerce";
-import { ImageField } from "@/services/admin/_components";
+import { ImageField, MobilePhoto } from "@/services/admin/_components";
+import { OriginFields } from "./origin-fields";
 
 type Table = ProductDetail["table"];
 const tableToText = ({ columns, rows }: Table) =>
@@ -33,7 +34,7 @@ function swap<T>(items: T[], index: number, other: number) {
   return next;
 }
 
-/** 상세페이지 본문: 큰 사진과 글, 옵션별 사진, 상품 정보, 표, 안내. 비운 칸은 화면에 나오지 않는다. */
+/** 상세페이지 본문: 산지와 맛, 내리는 법, 큰 사진과 글, 옵션별 사진, 상품 정보, 표, 안내. 비운 칸은 화면에 나오지 않는다. */
 export function DetailEditor({
   draft,
   onChange,
@@ -41,7 +42,7 @@ export function DetailEditor({
   draft: ProductInput;
   onChange(draft: ProductInput): void;
 }) {
-  const { scenes, swatches, facts, table, notice } = draft.detail;
+  const { scenes, swatches, facts, table, notice, howto } = draft.detail;
   const [tableText, setTableText] = useState(() => tableToText(table));
   const update = (patch: Partial<ProductDetail>) =>
     onChange({ ...draft, detail: { ...draft.detail, ...patch } });
@@ -53,6 +54,47 @@ export function DetailEditor({
 
   return (
     <div className="space-y-8">
+      <OriginFields product={draft} onChange={update} />
+
+      <Group title="내리는 법">
+        {howto.map((text, index) => (
+          <div key={index} className="grid grid-cols-[1fr_auto] gap-3">
+            <Input
+              aria-label={`내리는 법 ${index + 1}`}
+              placeholder="한 단계에 한 문장"
+              maxLength={160}
+              value={text}
+              onChange={(event) =>
+                update({
+                  howto: howto.map((item, i) =>
+                    i === index ? event.target.value : item,
+                  ),
+                })
+              }
+              required
+            />
+            <IconButton
+              label={`내리는 법 ${index + 1} 제거`}
+              onClick={() => update({ howto: without(howto, index) })}
+            >
+              <Trash2 />
+            </IconButton>
+          </div>
+        ))}
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={howto.length >= 6}
+          onClick={() => update({ howto: [...howto, ""] })}
+        >
+          단계 추가
+        </Button>
+        <p className="text-body-sm text-muted-foreground">
+          도구별 원두 양, 물, 온도, 시간은 아래 표에 적습니다.
+        </p>
+      </Group>
+
       <Group title="큰 사진과 글">
         {scenes.map((scene, index) => (
           <div key={scene.image.url + index} className="flex gap-4">
@@ -91,6 +133,14 @@ export function DetailEditor({
                   })
                 }
               />
+              {scene.image.width > scene.image.height && (
+                <MobilePhoto
+                  image={scene.mobileImage}
+                  onChange={(mobileImage) =>
+                    update({ scenes: replace(scenes, index, { mobileImage }) })
+                  }
+                />
+              )}
             </div>
             <div className="flex flex-col">
               <IconButton
@@ -122,7 +172,7 @@ export function DetailEditor({
         ))}
         <ImageField
           label="사진 추가"
-          helperText="위에서부터 순서대로 나옵니다. 최대 12장입니다."
+          helperText="가로 사진(16:9)은 화면을 채우고 세로 사진(4:5)은 둘씩 나란히 나옵니다. 최대 12장입니다."
           disabled={scenes.length >= 12}
           onImage={(image) =>
             update({ scenes: [...scenes, { image, title: "", text: "" }] })
@@ -160,8 +210,7 @@ export function DetailEditor({
                 onClick={() =>
                   update({
                     swatches: replace(swatches, index, {
-                      image:
-                        swatch.image === image.url ? undefined : image.url,
+                      image: swatch.image === image.url ? undefined : image.url,
                     }),
                   })
                 }
@@ -206,7 +255,7 @@ export function DetailEditor({
           <div key={index} className="grid grid-cols-[1fr_2fr_auto] gap-3">
             <Input
               aria-label={`정보 ${index + 1} 이름`}
-              placeholder="소재"
+              placeholder="볶음 정도"
               maxLength={30}
               value={fact.name}
               onChange={(event) =>
@@ -218,7 +267,7 @@ export function DetailEditor({
             />
             <Input
               aria-label={`정보 ${index + 1} 내용`}
-              placeholder="면 100%"
+              placeholder="중간"
               maxLength={200}
               value={fact.value}
               onChange={(event) =>
@@ -250,7 +299,7 @@ export function DetailEditor({
       <Group title="표">
         <TextField label="표 제목">
           <Input
-            placeholder="크기"
+            placeholder="한 잔 기준"
             maxLength={40}
             value={table.title}
             onChange={(event) =>
@@ -264,11 +313,15 @@ export function DetailEditor({
         >
           <Textarea
             rows={5}
-            placeholder={"구분, 가로, 세로\n작은 것, 20cm, 30cm"}
+            placeholder={
+              "도구, 원두, 물, 온도, 시간\n핸드드립, 20g, 300ml, 92도, 2분 30초"
+            }
             value={tableText}
             onChange={(event) => {
               setTableText(event.target.value);
-              update({ table: { ...table, ...textToTable(event.target.value) } });
+              update({
+                table: { ...table, ...textToTable(event.target.value) },
+              });
             }}
           />
         </TextField>

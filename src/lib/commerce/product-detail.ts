@@ -8,11 +8,36 @@ const cell = z.string().trim().max(40);
  * 모든 칸은 비워 둘 수 있고, 비운 칸은 화면에 나오지 않는다.
  */
 export const productDetailSchema = z.object({
+  /** 상품명 위에 세리프로 나오는 영어 이름. */
+  label: z.string().trim().max(30).default(""),
+  /** 산지의 색. 봉투 뒤에 깔리는 바탕이고, 글자는 밝기에 맞춰 검정이나 흰색이 된다. */
+  color: z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/i)
+    .optional(),
+  /** 재배 고도. 예: 1,900–2,100m */
+  altitude: z.string().trim().max(30).default(""),
+  /** 가공 방식. 예: 워시드 */
+  process: z.string().trim().max(20).default(""),
+  /** 맛을 나타내는 낱말. */
+  notes: z.array(z.string().trim().min(1).max(12)).max(3).default([]),
+  /** 맛 지도에서 놓이는 자리(0~100). 비우면 지도에 나오지 않는다. */
+  taste: z
+    .object({
+      x: z.number().int().min(0).max(100),
+      y: z.number().int().min(0).max(100),
+    })
+    .nullable()
+    .default(null),
+  /** 내리는 법. 위에서부터 차례대로 읽는다. */
+  howto: z.array(z.string().trim().min(1).max(160)).max(6).default([]),
   /** 큰 사진과 짧은 글. 위에서부터 이어진다. */
   scenes: z
     .array(
       z.object({
         image: imageSchema,
+        /** 휴대폰에서 보여 줄 세로 사진(4:5). 비우면 위 사진을 쓴다. */
+        mobileImage: imageSchema.optional(),
         title: z.string().trim().max(60).default(""),
         text: z.string().trim().max(300).default(""),
       }),

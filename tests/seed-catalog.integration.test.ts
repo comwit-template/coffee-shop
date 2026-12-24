@@ -101,6 +101,9 @@ it("moves the whole sample shop so the live screens show the same content", asyn
   expect(await visible((await allProducts()).map(presentProduct))).toEqual(
     await visible(products),
   );
+  // 정기배송 화면이 옮긴 상품을 찾을 수 있어야 한다.
+  const { subscriptionId } = await find();
+  expect((await allProducts()).map(({ id }) => id)).toContain(subscriptionId);
   // 옮긴 홈을 관리자에서 그대로 다시 저장할 수 있어야 한다.
   const saved = storefrontSchema.parse(
     JSON.parse((await storefrontRepository.find())!),
@@ -115,6 +118,10 @@ it("keeps the owner's edits, category photos and stock when it runs again", asyn
   const { id, slug, name } = (await catalogRepository.findCategories())[0];
   await catalogRepository.save(
     { ...presentProduct(product), name: "주인이 고친 상품" },
+    "owner",
+  );
+  await catalogRepository.saveCategory(
+    { id, slug, name, image: Object.values(photos)[0] },
     "owner",
   );
   // 사진을 보내지 않으면 저장된 사진을 그대로 둔다.

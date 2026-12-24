@@ -1,24 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Suspense } from "react";
-import { Button } from "@/lib/components/ui/button";
+import { X } from "lucide-react";
 import { EmptyState } from "@/lib/components/ui/empty-state";
-import { Input } from "@/lib/components/ui/input";
 import { storefrontText as text } from "@/lib/ui-text";
 import { useCatalog } from "@/services/app/state/catalog";
 import { ProductList } from "./product-list";
 import { ProductListSkeleton } from "./skeleton";
 
 export function Catalog({ params }: { params: URLSearchParams }) {
-  const router = useRouter();
-  const categories = useCatalog((s) => s.categories.suspend());
-  const categoryId = params.get("category");
-  const selected = categories.data.find((c) => c.id === categoryId);
+  const home = useCatalog((s) => s.home.suspend());
+  if (home.isError) return <p role="alert">{home.error}</p>;
+  const { categories = [] } = home.data ?? {};
+  const categoryId = params.get("category") ?? "";
   const search = params.get("search") ?? "";
+  const selected = categories.find((c) => c.id === categoryId);
 
-  function changeFilter(key: "category" | "search", value: string) {
+  function hrefFor(key: "category" | "search", value: string) {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value);
     else next.delete(key);
@@ -26,48 +25,34 @@ export function Catalog({ params }: { params: URLSearchParams }) {
     return next.size ? "/products?" + next.toString() : "/products";
   }
 
-  if (categories.isError) return <p role="alert">{categories.error}</p>;
-
   return (
     <>
-      <h1 className="shop-page-title">{selected?.name ?? text.allProducts}</h1>
-      <form
-        className="shop-search"
-        key={search}
-        onSubmit={(event) => {
-          event.preventDefault();
-          const value = new FormData(event.currentTarget).get("search");
-          router.push(changeFilter("search", String(value ?? "").trim()));
-        }}
-      >
-        <Input
-          name="search"
-          defaultValue={search}
-          maxLength={120}
-          aria-label={text.searchProducts}
-          placeholder={text.searchProducts}
-        />
-        <Button type="submit">{text.search}</Button>
-      </form>
-      {categories.data.length > 0 && (
-        <nav className="shop-filters" aria-label={text.categories}>
-          <Link
-            href={changeFilter("category", "")}
-            aria-current={!categoryId ? "page" : undefined}
-          >
-            {text.allCategories}
-          </Link>
-          {categories.data.map((c) => (
-            <Link
-              key={c.id}
-              href={changeFilter("category", c.id)}
-              aria-current={categoryId === c.id ? "page" : undefined}
-            >
-              {c.name}
+      <header className="ff-list-head">
+        <h1 className="shop-page-title">
+          {search ? `“${search}”` : (selected?.name ?? text.allProducts)}
+          {search && (
+            <Link href={hrefFor("search", "")} aria-label="검색 지우기">
+              <X />
             </Link>
-          ))}
-        </nav>
-      )}
+          )}
+        </h1>
+        {categories.length > 0 && (
+          <nav aria-label={text.categories} className="shop-filters">
+            {[{ id: "", name: text.allCategories }, ...categories].map(
+              ({ id, name }) => (
+                <Link
+                  key={id}
+                  scroll={false}
+                  href={hrefFor("category", id)}
+                  aria-current={id === categoryId ? "true" : undefined}
+                >
+                  {name}
+                </Link>
+              ),
+            )}
+          </nav>
+        )}
+      </header>
       {categoryId && !selected ? (
         <EmptyState title={text.empty} />
       ) : (

@@ -7,6 +7,7 @@ import { type StorefrontInput } from "@/lib/storefront";
 import { Button } from "@/lib/components/ui/button";
 import { Input } from "@/lib/components/ui/input";
 import { TextField } from "@/lib/components/ui/text-field";
+import { Textarea } from "@/lib/components/ui/textarea";
 import { Checkbox } from "@/lib/components/ui/checkbox";
 import { Alert } from "@/lib/components/ui/alert";
 import { Pager } from "@/lib/components/ui/pager";
@@ -14,7 +15,9 @@ import {
   AdminPage,
   AdminSection,
   ImageField,
+  MobilePhoto,
 } from "@/services/admin/_components";
+import { TasteFields } from "./taste-fields";
 
 export function StorefrontEditor() {
   const state = useStorefront((s) => ({
@@ -92,13 +95,13 @@ function Editor({ initial }: { initial: StorefrontInput }) {
     <AdminPage width="4xl">
       <AdminSection title="홈 배너 · 진열">
         <p className="text-body text-soft-foreground">
-          위에서부터 노출합니다. 켜진 배너가 홈 첫 지면에 표시되고, 배너가
-          없으면 상품이 바로 이어집니다.
+          위에서부터 노출합니다. 켜진 배너가 홈 첫 지면에 표시되고, 첫 번째 상품
+          진열이 바로 아래에 색 띠로 이어집니다.
         </p>
         <fieldset disabled={settings.busy || media.busy} className="space-y-6">
           <ImageField
             label="배너 이미지 추가"
-            helperText="최대 12장. 업로드 후 설명·연결 주소를 입력하고 노출을 켜주세요."
+            helperText="배경을 지운 봉투 사진(3:4)이나 화면을 채울 가로 사진(2:1). 최대 12장입니다."
             disabled={draft.banners.length >= 12}
             onImage={(image) =>
               setDraft((old) => ({
@@ -122,6 +125,20 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                 alt={banner.alt}
                 className="max-h-48 w-full object-contain"
               />
+              <label className="flex items-center gap-2">
+                <Checkbox
+                  checked={banner.cover ?? false}
+                  onCheckedChange={(cover) =>
+                    updateBanner(index, { cover: cover === true || undefined })
+                  }
+                />
+                사진으로 화면 채우기
+              </label>
+              <MobilePhoto
+                image={banner.mobileImage}
+                helperText="봉투는 비워 두세요. 화면을 채우는 사진이면 세로 4:5로 올립니다."
+                onChange={(mobileImage) => updateBanner(index, { mobileImage })}
+              />
               <TextField label={`배너 ${index + 1} 설명`} required>
                 <Input
                   value={banner.alt}
@@ -142,8 +159,12 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                   }
                 />
               </TextField>
-              <TextField label="짧은 설명">
-                <Input
+              <TextField
+                label="짧은 설명"
+                helperText="줄을 바꾸면 그대로 나옵니다."
+              >
+                <Textarea
+                  rows={2}
                   value={banner.text ?? ""}
                   maxLength={120}
                   onChange={(event) =>
@@ -151,7 +172,27 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                   }
                 />
               </TextField>
-              <TextField label="바탕색">
+              <TextField
+                label="맛"
+                helperText="오른쪽에 세로로 놓입니다. 세 낱말까지 쉼표로 나눠 적습니다."
+              >
+                <Input
+                  defaultValue={banner.words?.join(", ")}
+                  onChange={(event) =>
+                    updateBanner(index, {
+                      words: event.target.value
+                        .split(",")
+                        .map((word) => word.trim().slice(0, 12))
+                        .filter(Boolean)
+                        .slice(0, 3),
+                    })
+                  }
+                />
+              </TextField>
+              <TextField
+                label="바탕색"
+                helperText="봉투 뒤에 깔립니다. 글자색은 알아서 맞춥니다."
+              >
                 <Input
                   bare
                   type="color"
@@ -248,7 +289,12 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                   <Button
                     variant="ghost"
                     size="sm"
-                    onClick={() => updateCollection(index, { image: undefined })}
+                    onClick={() =>
+                      updateCollection(index, {
+                        image: undefined,
+                        mobileImage: undefined,
+                      })
+                    }
                   >
                     사진 제거
                   </Button>
@@ -256,9 +302,17 @@ function Editor({ initial }: { initial: StorefrontInput }) {
               ) : null}
               <ImageField
                 label={collection.image ? "사진 바꾸기" : "큰 사진"}
-                helperText="상품 옆에 크게 놓입니다. 비우면 상품만 나옵니다."
+                helperText="가로 16:9 풍경 위에 상품 두 개까지 겹쳐 놓입니다. 비우면 상품만 나옵니다."
                 onImage={(image) => updateCollection(index, { image })}
               />
+              {collection.image && (
+                <MobilePhoto
+                  image={collection.mobileImage}
+                  onChange={(mobileImage) =>
+                    updateCollection(index, { mobileImage })
+                  }
+                />
+              )}
               <div className="flex flex-wrap gap-2">
                 <Button
                   aria-pressed={section === index}
@@ -300,9 +354,7 @@ function Editor({ initial }: { initial: StorefrontInput }) {
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() =>
-                    updateCollection(index, { productIds: [] })
-                  }
+                  onClick={() => updateCollection(index, { productIds: [] })}
                 >
                   선택 초기화
                 </Button>
@@ -368,6 +420,11 @@ function Editor({ initial }: { initial: StorefrontInput }) {
               />
             </section>
           )}
+          <TasteFields
+            draft={draft}
+            products={catalog.list.data.items}
+            onChange={(patch) => setDraft((old) => ({ ...old, ...patch }))}
+          />
           <Button onClick={() => void settings.actions.save(draft)}>
             홈 콘텐츠 저장
           </Button>

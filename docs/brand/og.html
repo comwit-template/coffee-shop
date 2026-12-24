@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름, 색, 봉투를 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<link
+  rel="stylesheet"
+  href="../../node_modules/@fontsource/sorts-mill-goudy/latin-400.css"
+/>
+<style>
+  body {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    color: #231a15;
+    font-family: "Sorts Mill Goudy", serif;
+  }
+  div {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  img {
+    flex: none;
+    height: 408px;
+    margin-bottom: 44px;
+    filter: drop-shadow(0 14px 11px rgb(35 26 21 / 0.18));
+  }
+  h1 {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    left: 0;
+    margin: 0;
+    padding-left: 0.3em;
+    font-size: 76px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.3em;
+    text-align: center;
+  }
+</style>
+<div style="background: #ddb192"><img src="../../public/sample/bag-yirgacheffe.webp" /></div>
+<div style="background: #c0b385"><img src="../../public/sample/bag-huila.webp" /></div>
+<div style="background: #c79c95"><img src="../../public/sample/bag-sidama.webp" /></div>
+<div style="background: #a79fb1"><img src="../../public/sample/bag-antigua.webp" /></div>
+<div style="background: #cdc6ba"><img src="../../public/sample/bag-decaf.webp" /></div>
+<h1>FARFIELD</h1>

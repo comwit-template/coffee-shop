@@ -8,17 +8,22 @@ import {
 
 export const SEED_OWNER = "sample-seed";
 
+type Pictures = { image?: ImageAsset; mobileImage?: ImageAsset };
+/** 사진과, 있으면 휴대폰용 세로 사진. */
+const both = ({ image, mobileImage }: Pictures) =>
+  [image, mobileImage].filter((picture) => picture !== undefined);
+
 /** 견본 상점이 쓰는 사진 파일. 키는 `/sample/mug.svg` 같은 화면 주소다. */
 export function samplePhotos(): Record<string, string> {
   const { products, categories, home } = sampleData;
   const images = [
     ...products.flatMap(({ images, detail }) => [
       ...images,
-      ...detail.scenes.map((scene) => scene.image),
+      ...detail.scenes.flatMap(both),
     ]),
     ...categories.flatMap((category) => category.image ?? []),
-    ...home.banners.map((banner) => banner.image),
-    ...home.collections.flatMap((section) => section.image ?? []),
+    ...home.banners.flatMap(both),
+    ...home.collections.flatMap(both),
   ];
   return Object.fromEntries(images.map(({ url }) => [url, "public" + url]));
 }
@@ -30,6 +35,8 @@ export function samplePhotos(): Record<string, string> {
 export async function seedCatalog(photos: Record<string, ImageAsset>) {
   const { categories, products, home } = sampleData;
   const uploaded = (image: ImageAsset) => photos[image.url];
+  const mobile = ({ mobileImage }: Pictures) =>
+    mobileImage ? { mobileImage: uploaded(mobileImage) } : {};
 
   const categoryIds = new Map(
     (await catalogRepository.findCategories()).map((c) => [c.slug, c.id]),
@@ -71,6 +78,7 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
             scenes: detail.scenes.map((scene) => ({
               ...scene,
               image: uploaded(scene.image),
+              ...mobile(scene),
             })),
             swatches: detail.swatches.map(({ image, ...swatch }) => ({
               ...swatch,
@@ -114,6 +122,7 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
       banners: home.banners.map((banner) => ({
         ...banner,
         image: uploaded(banner.image),
+        ...mobile(banner),
         // 견본 주소의 카테고리와 상품은 slug 이므로 저장된 id 로 바꾼다.
         href: banner.href
           .replace(
@@ -125,11 +134,17 @@ export async function seedCatalog(photos: Record<string, ImageAsset>) {
             (slug) => productIds.get(slug) ?? slug,
           ),
       })),
-      collections: home.collections.map(({ title, image, products }) => ({
-        title,
-        ...(image ? { image: uploaded(image) } : {}),
-        productIds: products.flatMap((p) => productIds.get(p.slug) ?? []),
+      collections: home.collections.map((section) => ({
+        title: section.title,
+        ...(section.image ? { image: uploaded(section.image) } : {}),
+        ...mobile(section),
+        productIds: section.products.flatMap(
+          (p) => productIds.get(p.slug) ?? [],
+        ),
       })),
+      tasteMap: home.tasteMap,
+      roast: home.roast,
+      subscriptionId: productIds.get(home.subscriptionId ?? ""),
     });
   return { added, homeKept };
 }

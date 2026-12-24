@@ -147,7 +147,9 @@ export async function save(input: ProductInput, actorId: string) {
     }
     await ensureUploaded(tx, [
       ...input.images,
-      ...input.detail.scenes.map((scene) => scene.image),
+      ...input.detail.scenes.flatMap(({ image, mobileImage }) =>
+        mobileImage ? [image, mobileImage] : [image],
+      ),
     ]);
     const data = {
       name: input.name,

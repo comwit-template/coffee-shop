@@ -1,34 +1,26 @@
 "use client";
 
-import { Suspense, use } from "react";
+import { Suspense } from "react";
 import { AppScreen } from "@/lib/components/ui/app-screen";
-import { storefrontText as text } from "@/lib/ui-text";
+import { usePageParams } from "@/lib/use-page-params";
+import { ShopFooter } from "@/services/app/_components/shop-footer";
 import { ProductListSkeleton } from "./skeleton";
 import { Catalog } from "./catalog";
 
-type Props = {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
-
-export default function Products({ searchParams }: Props) {
+/** `params` 는 라우터가 없는 스토리에서만 넘긴다. 실제 화면은 주소에서 읽는다. */
+export default function Products({ params }: { params?: URLSearchParams }) {
   return (
-    <AppScreen bar="tab" title={text.pages.products}>
-      <main className="shop-section">
+    <AppScreen>
+      <main className="ff-list">
         <Suspense fallback={<ProductListSkeleton />}>
-          <RouteCatalog searchParams={searchParams} />
+          {params ? <Catalog params={params} /> : <RouteCatalog />}
         </Suspense>
       </main>
+      <ShopFooter />
     </AppScreen>
   );
 }
 
-function RouteCatalog({ searchParams }: Props) {
-  // Next keeps this page mounted during exit. Its own searchParams stay scoped to this entry.
-  const query = use(searchParams);
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(query)) {
-    if (typeof value === "string") params.set(key, value);
-    else value?.forEach((item) => params.append(key, item));
-  }
-  return <Catalog params={params} />;
+function RouteCatalog() {
+  return <Catalog params={usePageParams("/products")} />;
 }

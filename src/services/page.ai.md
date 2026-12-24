@@ -210,15 +210,14 @@ function ProductList() {
 
 ## Catalog lists and route transitions
 
-Use the page's own `searchParams` promise. Read it with React `use` under Suspense inside the screen.
-The outgoing list can remain visible after the router switches to the product URL. Reading the
-current global query in that list would clear its category, search and page during the exit.
+Read the conditions with `usePageParams("/products")` (`src/lib/use-page-params.ts`) under Suspense
+inside the screen. The outgoing list can remain visible after the router switches to the product URL;
+the hook keeps this page's last query, so its category, search and page do not clear during the exit.
+`/map` uses the same hook and writes the address with `history.replaceState`, so it changes at once.
 
 ```tsx
-// src/app/(app)/(top-level)/products/page.tsx
-export default function Page({ searchParams }: PageProps<"/products">) {
-  return <Products searchParams={searchParams} />
-}
+const params = usePageParams("/products")
+return <Catalog params={params} />
 ```
 
 - Use a single set of route parameters for search, category links, product results and pagination.
