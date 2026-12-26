@@ -14,8 +14,11 @@ export function HomeMap({ home }: { home: StorefrontView }) {
   return (
     <section className="ff-home-map">
       <header>
-        <h2>어떤 맛이 좋아요?</h2>
-        <p>지도에서 끌리는 자리를 누르면 가까운 원두 세 가지가 나와요.</p>
+        <h2>취향에 맞는 원두 찾기</h2>
+        <p>
+          산미와 단맛의 균형, 바디감을 고르면 취향에 가까운 원두를 최대 세 가지
+          추천합니다.
+        </p>
         <Link href={`/map?at=${at.x}-${at.y}`} className="ff-more">
           맛 지도 크게 보기 <ArrowRight />
         </Link>

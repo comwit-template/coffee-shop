@@ -87,8 +87,8 @@ export default function ProductDetail({
       ? catalog.roast
       : undefined;
   const facts = [
-    ["고도", altitude],
-    ["가공", process],
+    ["재배 고도", altitude],
+    ["가공 방식", process],
   ].filter(([, value]) => value);
   return (
     <>
@@ -136,7 +136,7 @@ export default function ProductDetail({
                 ))}
                 {roast && (
                   <div>
-                    <dt>다음 볶는 날</dt>
+                    <dt>다음 로스팅일</dt>
                     <dd>
                       <NextRoast roast={roast} />
                     </dd>

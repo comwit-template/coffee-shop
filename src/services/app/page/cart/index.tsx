@@ -52,7 +52,7 @@ function CartItems({ userId }: { userId: string }) {
   if (cart.items.length === 0)
     return (
       <div className="shop-empty">
-        <p>아직 담은 상품이 없어요.</p>
+        <p>장바구니가 비어 있습니다.</p>
         <div>
           <Button size="lg" asChild>
             <Link href="/map">맛 지도</Link>
@@ -79,7 +79,9 @@ function CartItems({ userId }: { userId: string }) {
                 </h2>
                 <p>{item.optionLabel}</p>
                 {!item.purchasable && (
-                  <p className="text-destructive">품절 또는 구매 불가</p>
+                  <p className="text-destructive">
+                    주문 불가 · 수량이나 판매 상태를 확인해 주세요.
+                  </p>
                 )}
                 <Stepper
                   label={item.name}
@@ -122,11 +124,11 @@ function CartItems({ userId }: { userId: string }) {
         </dl>
         {state.busy || cart.items.some((item) => !item.purchasable) ? (
           <Button size="lg" disabled>
-            주문하기
+            주문서 보기
           </Button>
         ) : (
           <Button size="lg" asChild>
-            <Link href="/checkout">주문하기</Link>
+            <Link href="/checkout">주문서 보기</Link>
           </Button>
         )}
       </div>

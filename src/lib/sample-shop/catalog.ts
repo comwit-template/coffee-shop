@@ -130,9 +130,7 @@ const home: StorefrontView = {
       ...(banner.cover ? { cover: true } : {}),
       alt: product?.name ?? title,
       title,
-      text:
-        banner.text ??
-        [product?.name, product?.detail.altitude].filter(Boolean).join("\n"),
+      text: banner.text ?? product?.name ?? "",
       words: banner.words ?? product?.detail.notes ?? [],
       color: banner.color ?? product?.detail.color,
       href: product ? `/products/${product.id}` : (banner.href ?? "/products"),

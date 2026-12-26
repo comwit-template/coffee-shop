@@ -32,7 +32,7 @@ export const storefrontSchema = z.object({
         mobileImage: imageSchema.optional(),
         /** 켜면 바탕색 대신 사진이 화면을 채운다. */
         cover: z.boolean().optional(),
-        /** 오른쪽에 세로로 놓는 맛 낱말. */
+        /** 상품명 아래의 향미. */
         words: z.array(z.string().trim().min(1).max(12)).max(3).optional(),
         alt: z.string().trim().min(1).max(160),
         href: storefrontHref,

@@ -174,7 +174,7 @@ function Editor({ initial }: { initial: StorefrontInput }) {
               </TextField>
               <TextField
                 label="맛"
-                helperText="오른쪽에 세로로 놓입니다. 세 낱말까지 쉼표로 나눠 적습니다."
+                helperText="상품명 아래에 표시할 향미를 쉼표로 구분해 최대 세 개까지 적습니다."
               >
                 <Input
                   defaultValue={banner.words?.join(", ")}

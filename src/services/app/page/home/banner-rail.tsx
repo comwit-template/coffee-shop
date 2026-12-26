@@ -1,15 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/lib/components/ui/button";
 import { inkOn, PLAIN } from "@/lib/plane";
 import { storefrontText as text } from "@/lib/ui-text";
 import type { StorefrontView } from "@/lib/storefront";
 import { WidePhoto } from "@/services/app/_components/wide-photo";
+import { formatPriceRange } from "@/lib/commerce";
+import { ALL_PRODUCTS } from "@/lib/taste";
+import { useCatalog } from "@/services/app/state/catalog";
 
-const AUTO_MS = 6000;
 type Banner = StorefrontView["banners"][number];
 const colorOf = (banner?: Banner) => banner?.color ?? PLAIN;
 
@@ -18,8 +20,6 @@ export function BannerRail({ banners }: { banners: Banner[] }) {
   const hero = useRef<HTMLElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
-  // 손님이 한 번이라도 직접 넘기면 저절로 넘기지 않는다.
-  const [auto, setAuto] = useState(true);
   const current = Math.min(index, banners.length - 1);
   const ink = inkOn(colorOf(banners[current]));
 
@@ -34,18 +34,6 @@ export function BannerRail({ banners }: { banners: Banner[] }) {
         : "smooth",
     });
   }
-  useEffect(() => {
-    if (
-      !auto ||
-      banners.length < 2 ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    )
-      return;
-    const timer = window.setTimeout(() => {
-      if (!document.hidden) step(1);
-    }, AUTO_MS);
-    return () => window.clearTimeout(timer);
-  });
   // 머리글이 이 색 위에 얹히므로 글자색을 함께 바꾼다. 다른 화면으로 가면 되돌린다.
   useEffect(() => {
     const root = document.documentElement;
@@ -61,8 +49,6 @@ export function BannerRail({ banners }: { banners: Banner[] }) {
       aria-label={text.banners}
       className="ff-hero"
       style={{ background: colorOf(banners[0]) }}
-      onPointerDown={() => setAuto(false)}
-      onFocus={() => setAuto(false)}
     >
       <div
         className="shop-banners"
@@ -90,19 +76,32 @@ export function BannerRail({ banners }: { banners: Banner[] }) {
               alt={banner.title ? "" : banner.alt}
               eager={i === 0}
             />
-            {banner.title && (
+            {banner.title || banner.words?.length ? (
               <span className="shop-banner-text">
-                <strong className="ff-serif">{banner.title}</strong>
+                {banner.title && (
+                  <strong className="ff-serif">{banner.title}</strong>
+                )}
                 {banner.text && <span>{banner.text}</span>}
+                {!!banner.words?.length && (
+                  <span>{banner.words.join(" · ")}</span>
+                )}
+                {banner.title && banner.href.startsWith("/products/") && (
+                  <span className="ff-banner-offer">
+                    <Suspense fallback={<span aria-busy="true" />}>
+                      <BannerPrice href={banner.href} />
+                    </Suspense>
+                    <span className="ff-banner-link">
+                      원두 상세 보기 <ArrowRight />
+                    </span>
+                  </span>
+                )}
+                {banner.title && banner.href === "/subscribe" && (
+                  <span className="ff-banner-link">
+                    정기배송 일정 보기 <ArrowRight />
+                  </span>
+                )}
               </span>
-            )}
-            {banner.words && banner.words.length > 0 && (
-              <span className="ff-words">
-                {banner.words.map((word) => (
-                  <span key={word}>{word}</span>
-                ))}
-              </span>
-            )}
+            ) : null}
           </Link>
         ))}
       </div>
@@ -116,7 +115,7 @@ export function BannerRail({ banners }: { banners: Banner[] }) {
           >
             <ArrowLeft />
           </Button>
-          <span aria-live={auto ? "off" : "polite"}>
+          <span aria-live="polite">
             {current + 1} / {banners.length}
           </span>
           <Button
@@ -130,5 +129,30 @@ export function BannerRail({ banners }: { banners: Banner[] }) {
         </div>
       )}
     </section>
+  );
+}
+
+// 맛 지도와 같은 목록에서 가격을 읽어 배너에 별도로 저장하지 않는다.
+function BannerPrice({ href }: { href: string }) {
+  const products = useCatalog((s) => s.list.suspend(ALL_PRODUCTS)).data.items;
+  const product = products.find((item) => href === `/products/${item.id}`);
+  if (!product) return null;
+  const sizes = new Map<string, number[]>();
+  for (const sku of product.skus) {
+    if (!sku.active || !sku.available) continue;
+    const size =
+      sku.options.find((option) => option.name === "용량")?.value ?? "";
+    sizes.set(size, [...(sizes.get(size) ?? []), sku.price]);
+  }
+  if (!sizes.size) return <span>품절</span>;
+  if (sizes.size > 2 || sizes.has("")) return <span>{product.priceLabel}</span>;
+  return (
+    <span className="ff-banner-prices">
+      {Array.from(sizes, ([size, prices]) => (
+        <span key={size}>
+          {size} {formatPriceRange(prices)}
+        </span>
+      ))}
+    </span>
   );
 }

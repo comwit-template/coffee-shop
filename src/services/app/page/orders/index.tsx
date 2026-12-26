@@ -31,9 +31,7 @@ export default function Orders() {
               </li>
             ))}
           </ul>
-          {state.list.data.items.length === 0 && (
-            <p>아직 주문한 내역이 없어요.</p>
-          )}
+          {state.list.data.items.length === 0 && <p>주문 내역이 없습니다.</p>}
           <Pager
             page={state.list.data.page}
             totalPages={state.list.data.totalPages}

@@ -15,7 +15,7 @@ export function Schedule({ sku }: { sku: SkuView | undefined }) {
     : [];
   return (
     <div className="ff-schedule">
-      <p>볶는 날{roast.note && <span>{roast.note}</span>}</p>
+      <p>로스팅 일정{roast.note && <span>{roast.note}</span>}</p>
       <ol>
         {days.map((day) => (
           <li key={day.toISOString()}>{roastLabel(day)}</li>

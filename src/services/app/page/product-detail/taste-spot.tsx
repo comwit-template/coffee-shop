@@ -20,14 +20,14 @@ export function TasteSpot({ product }: { product: ProductView }) {
   return (
     <section className="ff-spot">
       <div>
-        <h2>맛 지도에서 여기예요</h2>
+        <h2>비슷한 맛의 원두</h2>
         <TasteField
           axes={home.data.tasteMap}
           products={list.data.items}
           near={[product]}
         />
         <Link href={`/map?at=${taste.x}-${taste.y}`} className="ff-more">
-          이 자리에서 더 찾기 <ArrowRight />
+          맛 지도에서 비교하기 <ArrowRight />
         </Link>
       </div>
       {near.length > 0 && (

@@ -73,23 +73,23 @@ const land = (id: string, title: string, text: string) => ({
 const hand = {
   scoop: {
     image: "hand-scoop.webp",
-    title: "볶기 전에 고르기",
-    text: "생두를 펼쳐 놓고 모양이 다른 콩을 손으로 골라내요.",
+    title: "생두 선별",
+    text: "로스팅 전에 모양이 다른 생두를 손으로 골라냅니다.",
   },
   roast: {
     image: "hand-roast.webp",
-    title: "색으로 확인하기",
-    text: "볶는 동안 콩을 조금씩 꺼내 색과 향을 봐요.",
+    title: "로스팅",
+    text: "볶는 중간에 원두를 조금씩 꺼내 색과 향을 확인합니다.",
   },
   pour: {
     image: "hand-pour.webp",
-    title: "내려서 맛보기",
-    text: "봉투에 담기 전에 한 잔 내려 맛을 봐요.",
+    title: "맛과 향 확인",
+    text: "포장 전에 한 잔 내려 맛과 향을 확인합니다.",
   },
   fold: {
     image: "hand-fold.webp",
-    title: "접어서 닫기",
-    text: "가스가 빠지는 구멍이 있는 봉투에 담고 위를 두 번 접어요.",
+    title: "포장",
+    text: "가스를 배출하는 구멍이 있는 봉투에 담아 입구를 두 번 접습니다.",
   },
 };
 
@@ -104,9 +104,9 @@ const brew = (degree: string) => ({
   ],
 });
 const POUR = [
-  "물 40ml를 고루 붓고 30초 기다려요.",
-  "가운데부터 천천히 원을 그리며 120ml까지 부어요.",
-  "물이 반쯤 내려가면 남은 물을 두 번에 나눠 부어요.",
+  "원두 20g에 물 40ml를 고루 부어 30초간 뜸을 들입니다.",
+  "가운데부터 원을 그리며 물을 80ml 더 붓습니다.",
+  "물이 반쯤 내려가면 남은 180ml를 두 번에 나눠 붓습니다.",
 ];
 
 export const items: SampleItem[] = [
@@ -119,7 +119,7 @@ export const items: SampleItem[] = [
     price: 17000,
     prices: { "500g": 38000 },
     description:
-      "복숭아를 한 입 문 것처럼 시작해서 자스민 향으로 끝나요. 식을수록 단맛이 또렷해져요.",
+      "복숭아의 산미와 은은한 자스민 향이 특징입니다. 식을수록 꿀 같은 단맛이 또렷합니다.",
     altitude: "1,900–2,100m",
     process: "워시드",
     notes: ["복숭아", "자스민", "꿀"],
@@ -129,8 +129,8 @@ export const items: SampleItem[] = [
     scenes: [
       land(
         "yirgacheffe",
-        "해 뜨기 전, 예가체프",
-        "숲이 겹겹이 이어지는 높은 땅이에요. 밤이 추워 열매가 천천히 익어요.",
+        "에티오피아 예가체프",
+        "밤 기온이 낮은 고지대에서 커피 열매가 천천히 익습니다.",
       ),
       hand.scoop,
       hand.pour,
@@ -151,7 +151,7 @@ export const items: SampleItem[] = [
     price: 15000,
     prices: { "500g": 34000 },
     description:
-      "캐러멜처럼 달고 끝에 사과가 살짝 남아요. 매일 마시는 커피로 두기 좋아요.",
+      "캐러멜의 단맛과 아몬드의 고소함이 어우러집니다. 끝에는 사과처럼 산뜻한 맛이 남습니다.",
     altitude: "1,600–1,900m",
     process: "워시드",
     notes: ["캐러멜", "사과", "아몬드"],
@@ -161,8 +161,8 @@ export const items: SampleItem[] = [
     scenes: [
       land(
         "huila",
-        "마른 풀이 덮은 비탈, 우일라",
-        "안데스산맥이 갈라지는 곳이에요. 비탈이 가팔라 열매를 손으로 따요.",
+        "콜롬비아 우일라",
+        "안데스산맥의 가파른 비탈에서 커피 열매를 손으로 수확합니다.",
       ),
       hand.roast,
       hand.pour,
@@ -183,7 +183,7 @@ export const items: SampleItem[] = [
     price: 16000,
     prices: { "500g": 36000 },
     description:
-      "다크 초콜릿에 오렌지 껍질을 갈아 넣은 맛이에요. 우유를 조금 넣어도 맛이 남아요.",
+      "다크 초콜릿의 쌉싸름한 맛에 오렌지 껍질 향이 납니다. 우유를 조금 넣어도 초콜릿 맛이 선명합니다.",
     altitude: "1,500–1,700m",
     process: "워시드",
     notes: ["다크 초콜릿", "오렌지", "정향"],
@@ -193,8 +193,8 @@ export const items: SampleItem[] = [
     scenes: [
       land(
         "antigua",
-        "안개 위의 화산, 안티구아",
-        "화산 세 개가 둘러싼 분지예요. 아침마다 골짜기에 안개가 고여요.",
+        "과테말라 안티구아",
+        "세 화산이 둘러싼 분지에서 재배한 부르봉과 카투라 품종입니다.",
       ),
       hand.scoop,
       hand.fold,
@@ -215,7 +215,7 @@ export const items: SampleItem[] = [
     price: 19000,
     prices: { "500g": 43000 },
     description:
-      "자몽처럼 새콤하고 뒤에 흑설탕 같은 단맛이 따라와요. 얼음에 내려도 맛이 묽어지지 않아요.",
+      "자몽 같은 산미 뒤에 흑설탕의 단맛이 남습니다. 얼음 위에 바로 내려도 맛이 진합니다.",
     altitude: "1,700–1,900m",
     process: "워시드",
     notes: ["자몽", "블랙커런트", "흑설탕"],
@@ -226,8 +226,8 @@ export const items: SampleItem[] = [
     scenes: [
       land(
         "nyeri",
-        "붉은 흙, 니에리",
-        "화산재가 쌓여 붉어진 땅이에요. 열매를 두 번 씻어 맛이 깨끗해요.",
+        "케냐 니에리",
+        "화산재가 쌓인 붉은 토양에서 자란 커피를 워시드 방식으로 가공합니다.",
       ),
       hand.roast,
       hand.fold,
@@ -248,7 +248,7 @@ export const items: SampleItem[] = [
     price: 16000,
     prices: { "500g": 36000 },
     description:
-      "비 온 뒤 나무 냄새가 나고 흑당처럼 진해요. 신맛이 거의 없는 커피를 찾는다면 이 봉투예요.",
+      "산미가 낮고 바디감이 묵직합니다. 삼나무와 허브 향에 흑당처럼 진한 단맛이 납니다.",
     altitude: "1,200–1,500m",
     process: "길링 바사",
     notes: ["삼나무", "흑당", "허브"],
@@ -258,8 +258,8 @@ export const items: SampleItem[] = [
     scenes: [
       land(
         "mandheling",
-        "비구름이 걸린 숲, 만델링",
-        "수마트라 북쪽 호수 둘레의 숲이에요. 비가 잦아 껍질을 일찍 벗겨 말려요.",
+        "인도네시아 만델링",
+        "비가 잦은 수마트라 북부에서는 껍질을 일찍 벗겨 생두를 말립니다.",
       ),
       hand.roast,
       hand.pour,
@@ -280,7 +280,7 @@ export const items: SampleItem[] = [
     price: 18000,
     prices: { "500g": 41000 },
     description:
-      "잘 익은 딸기 향이 먼저 나고 카카오처럼 쌉싸름하게 끝나요. 열매째 말려 단맛이 진해요.",
+      "잘 익은 딸기 향과 진한 단맛이 특징입니다. 끝맛은 카카오닙스처럼 쌉싸름합니다.",
     altitude: "1,800–2,000m",
     process: "내추럴",
     notes: ["딸기", "카카오닙스", "포도"],
@@ -290,8 +290,8 @@ export const items: SampleItem[] = [
     scenes: [
       land(
         "sidama",
-        "해 질 녘의 고원, 시다마",
-        "낮은 산 하나가 길게 누운 고원이에요. 열매를 멍석에 널어 천천히 말려요.",
+        "에티오피아 시다마",
+        "커피 열매를 통째로 멍석에 널어 천천히 말리는 내추럴 방식입니다.",
       ),
       hand.scoop,
       hand.pour,
@@ -312,7 +312,7 @@ export const items: SampleItem[] = [
     price: 14000,
     prices: { "500g": 31000 },
     description:
-      "우일라, 예가체프, 만델링을 섞었어요. 밀크 초콜릿처럼 둥글고 라테로 마시기 좋아요.",
+      "우일라, 예가체프, 만델링을 섞은 블렌드입니다. 라테로 마시면 밀크 초콜릿처럼 부드럽고 고소합니다.",
     process: "블렌드",
     notes: ["밀크 초콜릿", "헤이즐넛", "황설탕"],
     taste: { x: 86, y: 57 },
@@ -335,7 +335,7 @@ export const items: SampleItem[] = [
     price: 17000,
     prices: { "500g": 39000 },
     description:
-      "건포도처럼 달고 호두처럼 고소해요. 디카페인이라는 걸 모르고 마셔도 될 만큼 맛이 꽉 찼어요.",
+      "건포도와 메이플 시럽 같은 단맛에 호두의 고소함이 남는 디카페인 원두입니다.",
     altitude: "1,600–1,800m",
     process: "디카페인",
     notes: ["건포도", "호두", "메이플"],
@@ -347,18 +347,18 @@ export const items: SampleItem[] = [
     table: brew("92도"),
     facts: [
       ["볶음 정도", "중간"],
-      ["디카페인 가공과 잔류량", "판매 전에 채워 주세요"],
+      ["디카페인 가공과 잔류량", "정보 미제공"],
     ],
   },
   {
     id: "drip-bag",
     label: "Drip bag",
-    name: "드립백 열 개",
+    name: "드립백 10개입",
     category: "drip",
     color: "#d8b9a6",
     price: 19000,
     description:
-      "컵에 걸고 물만 부으면 돼요. 한 가지 맛으로 열 개를 담거나 다섯 산지를 두 개씩 담아요.",
+      "한 가지 맛 10개와 다섯 산지별 2개씩 담은 혼합 구성 중에서 고를 수 있습니다. 드립백 한 개에 원두 10g을 담았습니다.",
     images: ["bag-drip.webp", "still-yirgacheffe.webp"],
     options: [
       {
@@ -368,9 +368,9 @@ export const items: SampleItem[] = [
     ],
     scenes: [hand.fold, hand.pour],
     howto: [
-      "드립백 위쪽을 뜯고 양쪽 날개를 컵에 걸어요.",
-      "뜨거운 물을 조금 부어 20초 기다려요.",
-      "150ml까지 세 번에 나눠 부어요.",
+      "드립백 윗부분을 뜯고 양쪽 날개를 컵에 겁니다.",
+      "뜨거운 물을 조금 부어 20초간 뜸을 들입니다.",
+      "총 150ml가 되도록 물을 세 번에 나눠 붓습니다.",
     ],
     facts: [["구성", "10g 드립백 10개"]],
   },
@@ -383,7 +383,7 @@ export const items: SampleItem[] = [
     price: 45000,
     prices: { "6회": 88000 },
     description:
-      "고른 맛에 맞는 200g 봉투를 볶는 날마다 하나씩 보내요. 처음에 한 번만 결제하고 자동으로 이어지지 않아요.",
+      "선택한 맛에 맞춰 2주 또는 4주마다 원두 200g을 보냅니다. 3회 또는 6회분을 한 번에 결제하며 자동 연장은 없습니다.",
     images: ["bag-subscription.webp", "hand-fold.webp"],
     options: [
       { name: "맛", values: ["산뜻하게", "둥글게", "묵직하게"] },
@@ -394,27 +394,27 @@ export const items: SampleItem[] = [
       {
         image: "cover-subscription.webp",
         mobileImage: "cover-subscription-m.webp",
-        title: "볶은 날 그대로 문 앞까지",
-        text: "맛만 고르면 산지는 그때그때 바꿔 보내요.",
+        title: "원두 정기배송",
+        text: "선택한 맛에 맞춰 산지를 바꿔 가며 한 번에 200g씩 보냅니다.",
       },
     ],
     facts: [
-      ["한 번에 보내는 양", "200g 한 봉"],
-      ["배송비", "횟수만큼의 배송비가 들어 있어요"],
+      ["회당 용량", "200g 한 봉"],
+      ["배송비", "상품 합계 5만 원 미만 3,000원 · 5만 원 이상 무료"],
     ],
   },
 ];
 
 /** 판매 전에 가게가 채울 식품 표시. 모든 상품의 정보 아래에 붙는다. */
 export const legalFacts: [name: string, value: string][] = [
-  ["식품 유형", "판매 전에 채워 주세요"],
-  ["원재료명과 원산지", "판매 전에 채워 주세요"],
-  ["소비기한", "판매 전에 채워 주세요"],
-  ["보관 방법", "판매 전에 채워 주세요"],
-  ["업소명과 소재지", "판매 전에 채워 주세요"],
+  ["식품 유형", "정보 미제공"],
+  ["원재료명과 원산지", "정보 미제공"],
+  ["소비기한", "정보 미제공"],
+  ["보관 방법", "정보 미제공"],
+  ["업소명과 소재지", "정보 미제공"],
 ];
 
-/** `product`, `href` 가운데 하나를 고르면 그 화면으로 이어진다. 봉투 배너는 상품의 색, 고도, 맛을 그대로 쓴다. */
+/** `product`, `href` 가운데 하나를 고르면 그 화면으로 이어진다. 봉투 배너는 상품의 색, 이름, 맛을 그대로 쓴다. */
 export const banners: {
   image?: string;
   mobileImage?: string;
@@ -435,8 +435,8 @@ export const banners: {
     mobileImage: "cover-subscription-m.webp",
     cover: true,
     color: "#b9b3a4",
-    title: "볶은 날 그대로 문 앞까지",
-    text: "2주나 4주마다 한 봉투씩 보내요",
+    title: "원두 정기배송",
+    text: "2주 또는 4주마다 200g씩 · 3회 또는 6회",
     href: "/subscribe",
   },
 ];
@@ -453,13 +453,13 @@ export const sections: {
     items: ["huila", "sidama", "antigua", "nyeri", "mandheling"],
   },
   {
-    title: "안개 낀 고원에서 온 두 봉투",
+    title: "딸기 향의 시다마와 오렌지 향의 안티구아",
     image: "land-antigua.webp",
     mobileImage: "land-antigua-m.webp",
     items: ["sidama", "antigua"],
   },
   {
-    title: "우유를 넣어도 맛이 남는 원두",
+    title: "라테에 어울리는 원두",
     image: "land-mandheling.webp",
     mobileImage: "land-mandheling-m.webp",
     items: ["mandheling", "dusk"],
@@ -478,11 +478,10 @@ export const tasteMap = {
 export const roast: { days: number[]; closed: string[]; note: string } = {
   days: [2, 4],
   closed: ["2027-01-01"],
-  note: "볶은 다음 날 보내요",
+  note: "로스팅 다음 날 발송",
 };
 
 /** 정기배송 화면에서 고르는 상품. 정기배송이 없으면 undefined 로 둔다. 메뉴도 함께 사라진다. */
 export const subscription: string | undefined = "subscription";
 
-export const detailNotice =
-  "견본 상품이에요. 사진, 맛, 가격, 재고, 식품 표시를 실제 내용으로 바꿔 주세요.";
+export const detailNotice = "";

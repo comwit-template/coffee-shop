@@ -16,29 +16,31 @@ export function ShopFooter() {
         <SubscribeLink />
         <Link href="/account/orders">주문 내역</Link>
       </nav>
-      <p>
-        <a href={`mailto:${shopInfo.email}`}>{shopInfo.email}</a>
-        <br />
-        {shopInfo.phone}
-        {shopInfo.hours && (
-          <>
+      {sampleShop ? (
+        <p>
+          견본 주문은 이 브라우저에만 저장합니다. 실제 결제와 배송은 없습니다.
+        </p>
+      ) : (
+        <>
+          <p>
+            <a href={`mailto:${shopInfo.email}`}>{shopInfo.email}</a>
             <br />
-            {shopInfo.hours}
-          </>
-        )}
-      </p>
-      <p>
-        {shopInfo.company} · 대표 {shopInfo.owner} · 사업자등록번호{" "}
-        {shopInfo.businessNumber}
-        <br />
-        통신판매업 {shopInfo.mailOrderNumber} · {shopInfo.address}
-        {sampleShop && (
-          <>
+            {shopInfo.phone}
+            {shopInfo.hours && (
+              <>
+                <br />
+                {shopInfo.hours}
+              </>
+            )}
+          </p>
+          <p>
+            {shopInfo.company} · 대표 {shopInfo.owner} · 사업자등록번호{" "}
+            {shopInfo.businessNumber}
             <br />
-            견본 상점이에요. 실제로 주문되거나 결제되지 않아요.
-          </>
-        )}
-      </p>
+            통신판매업 {shopInfo.mailOrderNumber} · {shopInfo.address}
+          </p>
+        </>
+      )}
     </footer>
   );
 }

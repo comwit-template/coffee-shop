@@ -47,7 +47,10 @@ export function Picker() {
     <>
       <header className="ff-map-head">
         <h1 className="shop-page-title">{text.pages.map}</h1>
-        <p>끌리는 자리를 누르면 가까운 원두 세 가지가 나와요.</p>
+        <p>
+          산미와 단맛의 균형, 바디감을 고르면 취향에 가까운 원두를 최대 세 가지
+          추천합니다.
+        </p>
       </header>
       <TasteMap
         axes={home.data.tasteMap}
@@ -62,8 +65,12 @@ export function Picker() {
         {cart.error && <Alert tone="destructive">{cart.error}</Alert>}
         {first && (
           <p>
-            {skus.length}봉투 함께 담기
-            <span>{first.optionLabel}</span>
+            원두 {skus.length}종 각 1봉
+            <span>
+              {skus.every((sku) => sku.optionLabel === first.optionLabel)
+                ? first.optionLabel
+                : skus.map((sku) => sku.optionLabel).join(" / ")}
+            </span>
           </p>
         )}
         <strong>{formatMoney(total)}</strong>
@@ -73,7 +80,7 @@ export function Picker() {
           </Button>
         ) : added && added === ids.join() ? (
           <Button size="lg" variant="outline" asChild>
-            <Link href="/cart">담았어요. 장바구니 보기</Link>
+            <Link href="/cart">장바구니 보기</Link>
           </Button>
         ) : (
           <Button
@@ -83,7 +90,7 @@ export function Picker() {
               if (await cart.actions.addAll(ids)) setAdded(ids.join());
             }}
           >
-            한 번에 담기
+            {ids.length ? "한 번에 담기" : "품절"}
           </Button>
         )}
       </div>
